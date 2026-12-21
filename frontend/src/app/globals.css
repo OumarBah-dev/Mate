@@ -1,0 +1,141 @@
+/* Palette Mate (cahier des charges, section 13) */
+:root {
+  --nuit: #0e2a33;
+  --sarcelle: #0f6b6b;
+  --accent: #f2a541;
+  --creme: #f4efe6;
+  --carte: #ffffff;
+  --texte: #10242b;
+  --texte-2: #6b7a7a;
+  --succes: #2e8b57;
+  --alerte: #c0392b;
+  --rayon: 24px;
+  --ombre: 0 4px 16px rgba(14, 42, 51, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background: var(--creme);
+  color: var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile first : une colonne pleine largeur, puis centrée sur ordinateur. */
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--creme);
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: var(--nuit);
+  color: var(--creme);
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--nuit);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.contenu {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.carte {
+  background: var(--carte);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 20px;
+}
+
+.carte h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.secondaire {
+  color: var(--texte-2);
+  font-size: 14px;
+}
+
+.statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.pastille {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--texte-2);
+}
+.pastille.ok {
+  background: var(--succes);
+}
+.pastille.ko {
+  background: var(--alerte);
+}
+
+.onglets {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--carte);
+  border-top: 1px solid rgba(14, 42, 51, 0.08);
+}
+
+.onglets a {
+  padding: 14px 4px calc(14px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  color: var(--texte-2);
+  text-decoration: none;
+}
+
+.onglets a[aria-current="page"] {
+  color: var(--sarcelle);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .app {
+    margin: 32px auto;
+    min-height: calc(100dvh - 64px);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--ombre);
+  }
+}
